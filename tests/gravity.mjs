@@ -112,10 +112,27 @@ async function liveSwitches(page){
     await page.waitForFunction(()=>!__art.state().lightChanging,null,{timeout:4000});
   }
   assert.equal(count,17);
-  await page.waitForFunction(()=>{
-    const s=__art.state();
-    return s.total===118&&s.gravity===1&&s.lightPhase===0&&s.lightOpening===0&&s.airborne===0;
-  },null,{timeout:10000});
+  try {
+    await page.waitForFunction(()=>{
+      const s=__art.state();
+      return s.total===118&&s.gravity===1&&s.lightPhase===0&&s.lightOpening===0&&s.airborne===0;
+    },null,{timeout:10000});
+  } catch (error) {
+    // Collect tracks only on failure. A missing direct table contact can
+    // also mean a piece is resting on another one. Preserve the failure.
+    const report=await page.evaluate(()=>{
+      const {total,gravity,lightPhase,lightOpening,airborne,shownTick,stage,paused}=__art.state();
+      const pieces=__art.art.inspection().pieces;
+      const pending=pieces.filter(p=>p.start<=shownTick&&(p.landing==null||p.landing>shownTick));
+      return {total,gravity,lightPhase,lightOpening,airborne,shownTick,paused,floor:stage.level,
+        samples:pending.slice(0,8).map(({hit,id,kind,start,path})=>{
+          const k=Math.floor(shownTick)-start;
+          return {hit,id,kind,position:path[k],earlier:path[k-120]};
+        })};
+    }).catch(e=>({unavailable:e.message}));
+    console.error('Final landing check',JSON.stringify(report));
+    throw error;
+  }
   console.log('Full HD, 17 live switches, 118 pieces back on the table');
 }
 

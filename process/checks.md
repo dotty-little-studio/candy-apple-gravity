@@ -32,6 +32,12 @@ The fixed clock lets us repeat inputs. Live input checks completion on this mach
 
 固定刻みは入力条件を揃えるための設定です。実時間の試験では操作と着地を確認します。60fpsの持続、スマートフォン実機の性能、実際のGPU切断、音質の評価はこの試験の対象外です。
 
+### Live landing / 実時間の着地判定
+
+One clean-checkout run exceeded the 10-second limit after the last button press. Four instrumented repeats passed. The cause of that timeout remains unconfirmed. The test still fails if the [landing counter](../days/2026-12-24-ringo-ame/facet/main.js) stays nonzero. For rigid pieces this counter tracks direct contact with the table. A piece can [rest on another piece](../days/2026-12-24-ringo-ame/facet/rest.js) without making direct contact. On failure the test now reports the field, floor, lighting and available track samples for up to eight outstanding pieces.
+
+クローン後の実時間テストで、最後の着地判定が一度だけ10秒以内に完了しませんでした。状態を記録して4回繰り返すと、4回とも通りました。原因は未確定です。剛体の着地カウンターは、卓上に直接触れた履歴を見ます。ほかの破片の上で止まった場合は、静止しても着地に数えないことがあります。判定条件は維持し、失敗時に重力、床、光、最大8枚の破片の位置履歴を出力するようにしました。
+
 ## Comparison with the studio original / 手元の完成版との比較
 
 For this release we also compared the new build to the preserved studio HTML on the same machine. The 121 files under `days/` and `shared/` matched the original sources. The distribution adds the [Source link and fallback player](../studio.html).

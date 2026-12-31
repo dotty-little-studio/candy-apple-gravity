@@ -1,0 +1,9 @@
+# Preserve the exact input bytes used to produce the checked-in HTML.
+*.html -text
+*.css -text
+*.js -text
+*.json -text
+*.mp4 binary
+*.gif binary
+*.jpg binary
+/index.html linguist-generated=true

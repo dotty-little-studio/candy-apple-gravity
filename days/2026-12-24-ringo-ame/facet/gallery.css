@@ -1,0 +1,409 @@
+/* Exhibition chrome. The inspection tools retain their own layout. */
+.wordmark{white-space:nowrap}
+.wordmark h1 span{font-size:.72em;vertical-align:.12em;margin-left:-.08em}
+.wordmark small{display:block}
+#entry h1,#ending .print h1{font:inherit;letter-spacing:inherit}
+html[data-gallery]{
+  --ink:#412921;--wine:#8e2118;--hair:#9b796546;--ivory:#fffaf3;--edge:max(24px,4.1vw);
+  --top:max(27px,4.4vh,env(safe-area-inset-top));--low:max(27px,4.7vh,env(safe-area-inset-bottom));
+  --serif:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+}
+[data-gallery] body{color:var(--ink);background:#faf4eb;-webkit-tap-highlight-color:transparent}
+[data-gallery] button{touch-action:manipulation}
+[data-gallery] body :is(header,footer,#hint,#settings,#wood,#lenses,#tempo){display:none!important}
+[data-gallery] canvas{cursor:pointer;transition:opacity .95s ease}
+[data-gallery] body:is(.preparing,.renew) canvas{opacity:0;pointer-events:none;transition:opacity .34s}
+[data-gallery] #entry{
+  position:fixed;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;z-index:10;
+  background:radial-gradient(ellipse at 40% 37%,#fffcf2,#f7f0e9 78%);color:var(--wine);
+  font:400 32px/1.6 var(--serif);letter-spacing:.32em;text-indent:.32em;
+  transition:opacity .78s,visibility 0s .8s;
+}
+[data-gallery] #entry small{font:11px/2.1 Georgia,serif;letter-spacing:.36em}
+[data-gallery] #entry p{margin:30px 0 0;font:12px/1.8 var(--serif);letter-spacing:.16em;color:#805749;min-width:235px}
+[data-gallery] #entry #reload{pointer-events:auto;justify-self:center;margin-top:22px;background:var(--wine);color:white;font:14px/1.5 var(--serif)}
+.arrival{position:relative;justify-self:center;width:96px;height:82px;transform:rotate(-20deg) scaleY(.37);margin-bottom:9px}
+.arrival::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #9a271f6b}
+.arrival::after{content:"";position:absolute;width:23px;height:23px;left:36px;top:29px;border-radius:50%;
+  transform:scaleY(2.7027);background:radial-gradient(ellipse at 24% 21%,#fff3d2,#e74e32 12%,#bf251c 43%,#6c140e 78%,#af3723)}
+.arrival i{position:absolute;inset:0;animation:revolve 6.7s linear infinite}
+.arrival i::before{content:"";position:absolute;right:-4px;top:40px;width:9px;height:17px;transform:rotate(25deg);
+  clip-path:polygon(23% 0,100% 27%,66% 100%,0 70%);background:linear-gradient(52deg,#7b1104,#eb432d 66%,#f9b08a)}
+.arrival i:nth-child(2){animation-duration:8.2s;animation-delay:-2.7s;inset:-7px 0}
+.arrival i:nth-child(2)::before{width:5px;height:11px;right:-9px}
+.arrival i:nth-child(3){animation-duration:5.6s;animation-delay:-3.2s;inset:8px}
+.arrival i:nth-child(3)::before{height:8px;width:4px}
+@keyframes revolve{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.arrival i{animation-play-state:paused}}
+[data-gallery] body:not(.preparing) #entry{opacity:0;visibility:hidden}
+#gallery{position:fixed;inset:0;z-index:4;pointer-events:none;transition:opacity .32s}
+#gallery button{pointer-events:auto}
+body:is(.preparing,.still,.viewing,.renew) #gallery{opacity:0;transition:opacity 1.28s}
+body:is(.preparing,.still,.viewing,.renew) #gallery button{pointer-events:none}
+body.renew #gallery{transition-duration:.32s}
+body.still canvas{cursor:none!important}
+#gallery .signature,#gallery .tools,#gallery #observe,#gallery #pause,#gallery .under{
+  position:absolute;display:flex;align-items:center;
+}
+#gallery .signature{top:var(--top);left:var(--edge);gap:14px;color:var(--wine)}
+#gallery .signature svg{width:44px;height:44px}
+#gallery h1{font:500 clamp(23px,2.1vw,30px)/1.35 var(--serif);color:#48261e;letter-spacing:.21em}
+#gallery small{font:10px/1.7 Georgia,serif;letter-spacing:.20em;color:#845345}
+#gallery .tools{right:var(--edge);top:var(--top);gap:6px}
+#gallery #sound[aria-pressed=true]{color:var(--wine)}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#sound:disabled{opacity:.4}
+#gallery button,[data-gallery] #restore{background:none;box-shadow:none;outline-offset:3px;border-radius:3px}
+#gallery button:focus-visible,#options button:focus-visible,[data-gallery] #restore:focus-visible{outline:1px solid var(--wine)}
+#gallery .tools button,#gallery #pause,#options #closeMenu,[data-gallery] #restore{
+  width:44px;height:44px;padding:10px;line-height:1;transition:background .28s,color .28s;border-radius:50%;
+}
+#gallery button:hover,[data-gallery] #restore:hover{color:var(--wine);background:#fffaf480}
+#options #soundMode{display:flex;gap:4px}
+#options #soundMode button{min-height:44px}
+#options #soundMode button:disabled{opacity:.5}
+#gallery svg,#options svg,[data-gallery] #restore svg{display:block;width:22px;height:22px}
+#gallery .under{bottom:var(--low);left:50%;transform:translateX(-50%);flex-direction:column;justify-content:center;gap:clamp(12px,2vh,23px);width:100%}
+#gallery #instruction{font:500 14px/1.8 var(--serif);letter-spacing:.13em;color:#553329;margin:0;text-align:center;
+  text-shadow:0 0 5px #fffbf2,0 1px 7px #fff,1px 1px 9px #fff;max-width:94vw}
+#gallery #field{position:static;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:none;
+  padding:0;background:none;backdrop-filter:none;border-radius:0}
+#gallery #field button{position:relative;display:flex;align-items:center;justify-content:center;padding:11px 17px;gap:10px;min-height:46px;
+  font:500 13px/1.45 var(--serif);letter-spacing:.1em;color:#60453b;transition:color .3s,background .3s}
+#gallery #field button::after{content:'';position:absolute;bottom:0;inset-inline:14px;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:center;transition:transform .39s}
+#gallery #field button[aria-pressed=true]{color:var(--wine);background:transparent}
+#gallery #field button[aria-pressed=true]::after{transform:scaleX(1)}
+#gallery #field .unit{display:none}
+#gallery #observe,#gallery #pause{bottom:var(--low);left:var(--edge);font:500 13px/1.6 var(--serif);letter-spacing:.1em;gap:8px;color:var(--wine);height:46px}
+#gallery #observe{padding:5px 8px 5px 0}
+#gallery #observe svg{border:1px solid #9c3d3270;border-radius:50%;padding:3px;width:19px;height:19px}
+#gallery #pause svg{width:19px;height:19px}
+[data-gallery] #restore{right:var(--edge);top:var(--top);opacity:.42}
+[data-gallery] #restore:hover,[data-gallery] #restore:focus-visible{opacity:1}
+[data-gallery] body.viewing #restore:not(:hover,:focus-visible){opacity:0;transition:opacity .8s 1.5s}
+[data-gallery] body.viewing:not(.hide-eye) #restore{opacity:.7;transition:opacity .2s}
+#options{box-sizing:border-box;padding:12px 22px;width:min(356px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid #fff9;
+  border-radius:8px;background:#fffbf5f5;color:var(--ink);margin:auto max(16px,3vw) auto auto;overscroll-behavior:contain;
+  font:500 13px/1.6 var(--serif);box-shadow:0 12px 50px #4520141a;backdrop-filter:blur(20px)}
+#options::backdrop{background:#4620120d}
+#options h2,#options h3{margin:0;letter-spacing:.07em;font:inherit}
+#options .menu-title{padding-bottom:9px;border-bottom:1px solid var(--hair);margin-bottom:6px}
+#options .menu-title,#options label,#options #assist,#options #controls{display:flex;align-items:center;justify-content:space-between}
+#options #closeMenu{padding:11px;margin-right:-9px}
+#options :is(#handling,#lens){display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;column-gap:10px;padding-block:4px}
+#options #forces,#options #lens>div{display:flex;background:none;padding:0;box-shadow:none;backdrop-filter:none;
+  gap:4px;margin-left:auto;max-width:100%}
+#options button:not(#closeMenu){position:relative;min-height:44px;min-width:44px;padding:6px 9px;
+  color:#725349;background:none;box-shadow:none;border-radius:3px}
+#options button:not(#closeMenu):hover{color:var(--wine);background:#92311607}
+#options button[aria-pressed=true]:not(#closeMenu){color:var(--wine);font-weight:600}
+#options button[aria-pressed=true]::after{content:'';position:absolute;bottom:6px;inset-inline:9px;height:1px;background:currentColor}
+#options :is(#assist,#controls,#soundMode,#sugarOptics) button{flex:1}
+#options #assist,#options #controls{gap:5px;flex-wrap:wrap}
+#options #assist{margin:0 0 10px}
+#options #assist button{background:#8e21180a;color:#7b2b21}
+#options #motion label{min-height:50px;letter-spacing:.045em}
+#options #motion input{appearance:none;margin:0 5px 0 0;width:34px;height:20px;border-radius:12px;
+  cursor:pointer;background:#c0b4a9;display:grid;align-items:center;padding:3px;transition:background .18s}
+#options #motion input:checked{background:var(--wine)}
+#options #motion input::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--ivory);transition:transform .18s}
+#options #motion input:checked::after{transform:translateX(14px)}
+#options #motion input:focus-visible{outline:1px solid var(--wine);outline-offset:3px}
+@media(forced-colors:active){#options #motion input{appearance:auto}#options #motion input::after{content:none}}
+@media(max-width:760px){
+  html[data-gallery]{--edge:max(16px,env(safe-area-inset-left));--top:max(21px,env(safe-area-inset-top));--low:max(25px,env(safe-area-inset-bottom))}
+  #gallery .signature{gap:9px}#gallery h1{font-size:21px}
+  #gallery small{font-size:8px;letter-spacing:.26em}
+  #gallery .signature svg{width:33px;height:33px}
+  #gallery .tools{gap:0}
+  #gallery #observe,#gallery #pause{bottom:auto;top:calc(var(--top) + 49px);font-size:12px}
+  #gallery #pause{left:auto;right:var(--edge)}
+  #gallery #field{gap:2px}#gallery #field button{font-size:12px;padding-inline:11px;gap:6px}
+  #gallery #instruction{font-size:13px;letter-spacing:.075em}
+  #gallery #field svg{width:19px;height:19px}
+}
+@media(max-width:410px){
+  #gallery h1{font-size:clamp(16px,4.6vw,18px);letter-spacing:.15em}
+  #gallery small{letter-spacing:.12em}
+}
+@media(max-width:335px){
+  #gallery h1{letter-spacing:.12em}
+  #gallery small{letter-spacing:.07em}
+}
+@media(max-width:365px){
+  #gallery #field button{padding-inline:7px;letter-spacing:.03em}
+  #gallery .signature svg{display:none}
+}
+@media(max-height:570px) and (orientation:landscape){
+  html[data-gallery]{--edge:max(13px,env(safe-area-inset-left));--top:10px;--low:10px}
+  #gallery .signature svg,#gallery small{display:none}
+  #gallery h1{font-size:18px;padding:8px}
+  #gallery .tools{flex-direction:column;gap:0}
+  #gallery .under{gap:2px}#gallery #instruction{font-size:12px}
+  #gallery #field button{padding:7px 12px;font-size:12px}
+  #gallery #observe,#gallery #pause{top:auto;bottom:var(--low);left:var(--edge)}
+  #gallery #pause{right:auto}
+  #gallery #observe{top:53px;bottom:auto}
+}
+/* Let the fruit appear first, then the invitation. Controls remain live
+   throughout, including keyboard navigation and early touches. */
+#gallery #instruction{display:flex;align-items:center;gap:9px;justify-content:center;min-height:25px}
+#instruction i:empty{display:none}
+#gallery[data-cue=layers] #instruction{
+  position:relative;isolation:isolate;font-variant-numeric:tabular-nums;letter-spacing:.075em;
+}
+#gallery[data-cue=layers] #instruction::before{
+  content:"";position:absolute;inset:-5px -13px;z-index:-1;
+  border-radius:22px;background:#fffaf3e8;box-shadow:0 3px 18px #5f301513;
+}
+#gallery[data-cue=layers] #instruction i{animation:none}
+#gallery.crest #instruction{opacity:0;visibility:hidden}
+#gallery #instruction svg{display:block;width:21px;height:21px;color:var(--wine);stroke-width:1.15}
+#gallery[data-cue=earth] #earth,
+#gallery[data-cue=field] #field:has(#float[aria-pressed=true]) #attract,
+#gallery[data-cue=field] #field:has(#earth[aria-pressed=true]) #float{color:var(--wine)}
+#gallery[data-cue=earth] #instruction span{
+  text-shadow:0 0 2px #fffaf3,0 0 3px #fffaf3,0 0 4px #fffaf3,0 0 8px #fffaf3,0 0 12px #fffaf3;
+}
+#gallery[data-phase=start] .tools{gap:4px}
+#gallery[data-phase=start] #reset{display:none}
+#gallery .tools button,#gallery #observe,#gallery #pause{color:#603c30}
+/* Keep all the live settings in view. The longer guide opens on request. */
+#options .menu-title{gap:6px}
+#options h2{font-size:16px;letter-spacing:.09em}
+#options .language{display:flex;align-items:center;margin-left:auto}
+#options .language .languages{position:relative;min-height:44px;justify-content:center;gap:7px;width:74px;color:#654538;border-radius:3px;
+  font:12px Georgia,serif;letter-spacing:.07em}
+#options .languages svg{width:17px;height:17px}
+#options .languages::after{content:'';width:4px;height:4px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-1px) rotate(45deg)}
+#options .languages:focus-within{outline:1px solid var(--wine);outline-offset:-2px}
+#options .languages:hover{background:#f6eee6}
+#options #language{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font-size:16px}
+#options :is(#timbre,#controls,.ways){border-top:1px solid var(--hair);margin-top:6px;padding-top:8px}
+#options label{min-height:35px;cursor:pointer}
+#options #assist button,#options #controls button{min-height:44px;padding-inline:5px;font-size:12px;letter-spacing:.015em}
+#options .ways{padding-top:2px}
+#options .ways summary{list-style:none;display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;min-height:44px;padding:0 7px 0 0;background:none;color:#772b1f;font:500 13px/1.6 var(--serif);letter-spacing:.09em}
+#options .ways summary::-webkit-details-marker{display:none}
+#options .ways summary:after{content:'＋';font-size:17px}
+#options .ways[open] summary:after{content:'−'}
+#options .ways p{line-height:1.85;color:#654538;margin:0 0 10px}
+@media (any-pointer:fine) and (not (any-pointer:coarse)){#options .ways .touch{display:none}}
+@media (hover:none) and (pointer:coarse){#options .ways .mouse{display:none}}
+@media(max-width:365px){
+  #options{padding:10px 14px}
+  #options h2{font-size:14px}
+  #options .menu-title{gap:0}
+}
+/* Keep the seal in its original face. Let longer captions balance over two lines. */
+[data-gallery] #entry p{min-height:1.8em;max-width:90vw;text-indent:0}
+[data-gallery] #entry:not(:lang(ja)) p{letter-spacing:.04em;text-wrap:balance}
+#gallery:not(:lang(ja)) #instruction{letter-spacing:.025em;text-wrap:balance}
+#gallery:not(:lang(ja)) #instruction span{line-height:1.45}
+#gallery:not(:lang(ja)) :is(#field button,#observe),#ending:not(:lang(ja)) button,
+#options:not(:lang(ja)) :is(summary,h2,h3){letter-spacing:.035em}
+#gallery:not(:lang(ja),:lang(zh),:lang(ko)) #field button{font-size:14px}
+#options #motion label{gap:12px}
+#options #motion input{flex-shrink:0}
+#options h2{min-width:0}
+#options .language,#options #closeMenu{flex-shrink:0}
+#options #assist button,#options #controls button{white-space:normal;text-wrap:balance;line-height:1.4}
+#options:not(:lang(ja)) .ways p{letter-spacing:.015em;line-height:1.7}
+#options:lang(ko),#gallery:lang(ko) #instruction{word-break:keep-all}
+@media(orientation:portrait){
+  #options{margin:auto auto max(12px,env(safe-area-inset-bottom));padding-block:6px}
+  #options .menu-title{padding-bottom:2px;margin-bottom:2px}
+  #options :is(#handling,#lens){padding-block:0}
+  #options #motion label{min-height:44px}
+  #options .ways{margin-top:2px;padding-top:2px}
+}
+@media(max-height:360px){
+  #options{padding-block:4px}
+  #options .menu-title{padding-bottom:2px;margin-bottom:2px}
+  #options :is(#handling,#lens){padding-block:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #options #motion input,#options #motion input::after{transition:none}
+}
+@media(max-width:430px){
+  #gallery:not(:lang(ja)) #field button{font-size:13px;gap:5px;padding-inline:9px}
+  #gallery:not(:lang(ja)) #instruction{letter-spacing:.01em;max-width:90vw}
+  #gallery #field svg{flex:none}
+  #options #forces button[data-level]{padding-inline:5px}
+}
+@media(max-width:365px){
+  #gallery:not(:lang(ja)) #instruction{font-size:12px}
+  #gallery:not(:lang(ja)) #field button{padding-inline:6px;font-size:12px;letter-spacing:0}
+  #gallery #field svg{width:17px;height:17px}
+  #options h2{letter-spacing:.02em}
+  #ending:not(:lang(ja)) .choices button{font-size:12px;padding-inline:7px}
+}
+@media(max-height:570px) and (orientation:landscape){
+  #gallery:not(:lang(ja)) #instruction{max-width:72vw}
+  #gallery:not(:lang(ja)) #field button{padding-inline:9px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #gallery[data-phase=start] .tools,
+  #gallery[data-phase=start] .signature{animation:arrive 1.2s .35s backwards}
+  #gallery[data-phase=start] #instruction{animation:arrive 1.15s .82s backwards}
+  #gallery[data-phase=start] :is(#field,#observe){animation:arrive 1.2s 1.55s backwards}
+  #gallery[data-phase=start]:focus-within :is(.tools,.signature,#instruction,#field,#observe){animation-delay:-3s}
+  #gallery #instruction i:not(:empty) svg{animation:arrive .5s backwards}
+  #gallery[data-cue=arc] #instruction path{stroke-dasharray:57;animation:outline-arc 2s ease-out 2}
+  #gallery[data-cue=earth] #earth svg,
+  #gallery[data-cue=field] #field:has(#float[aria-pressed=true]) #attract svg,
+  #gallery[data-cue=field] #field:has(#earth[aria-pressed=true]) #float svg{animation:beckon 1.65s ease-in-out 2}
+}
+@keyframes arrive{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}
+@keyframes outline-arc{from{stroke-dashoffset:57}75%,to{stroke-dashoffset:0}}
+@keyframes beckon{0%,100%{scale:1}50%{scale:1.16}}
+@media(prefers-reduced-motion:reduce){
+  [data-gallery] body :is(#entry,#gallery,canvas){transition:none}
+}
+
+/* Keep the canvas free for the first impact. The single rehearsal lives in
+   the same overlay as the instructions and accepts no pointer events. */
+#gallery #orbitInvitation{position:absolute;inset:0;width:100%;height:100%;display:none;overflow:hidden;pointer-events:none;color:var(--wine)}
+#gallery #orbitInvitation[data-active]{display:block}
+#orbitInvitation path{fill:none;stroke:currentColor;stroke-width:1.35;opacity:.62}
+#orbitInvitation circle{fill:#fffaf3b8;stroke:currentColor;stroke-width:1.1}
+#orbitInvitation circle:last-child{fill:currentColor;stroke:none}
+/* The near side of a tilted belt can pass directly behind the controls.
+   Keep the wash local to the text and let it go with the controls. */
+@media (min-aspect-ratio:4/5){
+  #gallery:is([data-cue=earth],[data-cue=flick],[data-cue=arc]) .under:before{
+    content:"";position:absolute;z-index:-1;pointer-events:none;
+    width:min(630px,114vw);height:188px;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:radial-gradient(ellipse closest-side,#fffaf2ef 4%,#fffaf2d4 45%,#fffaf200 100%);
+    /* Prepare this small layer before the first change of daylight. */
+    will-change:opacity;
+    opacity:var(--day-wash,1);
+  }
+  #gallery:is([data-cue=earth],[data-cue=flick],[data-cue=arc]) #field button{
+    text-shadow:0 0 2px var(--ivory),0 0 5px var(--ivory);
+  }
+}
+#gallery #instruction span{line-height:1.7}
+#gallery #instruction:has(i:empty) span:empty{display:none}
+#gallery[data-cue=arc] #instruction,#gallery[data-cue=field] #instruction{color:#48261e}
+#gallery[data-cue=touch] #instruction svg{width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){
+  #gallery[data-cue=touch] #instruction circle:first-child{transform-origin:12px 12px;animation:tap-echo 2.35s ease-out 1.4s 2 both}
+  #gallery .under{transition:opacity .42s}
+  #gallery[data-listening] .under{opacity:.27;transition-duration:.12s}
+  #gallery[data-phase=start] #instruction{animation-delay:.54s;animation-duration:.84s}
+  #gallery[data-phase=start] :is(#field,#observe){animation-delay:1.4s}
+  #gallery.crest #instruction{transition:opacity .27s}
+  body.still #gallery.crest{transition:opacity .84s ease-out}
+}
+@keyframes tap-echo{0%,85%,100%{scale:.46;opacity:0}15%{opacity:.9}68%{scale:1.05;opacity:0}}
+
+/* All three glyphs share one tap target throughout the crossing. */
+#gallery .tools #lightButton{display:grid;place-items:center;touch-action:manipulation}
+#lightButton svg{grid-area:1/1;opacity:0;pointer-events:none}
+#gallery[data-light=day] #lightButton svg:first-child,
+#gallery[data-light=dusk] #lightButton svg:nth-child(2),
+#gallery[data-light=moon] #lightButton svg:last-child{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  #lightButton svg{transition:opacity .24s ease-in-out}
+}
+@media(max-width:534px){
+  #gallery .tools #lightButton{position:absolute;right:0;top:49px}
+  #gallery #pause{left:var(--edge);right:auto}
+  #gallery #observe{max-width:calc(100vw - 155px);text-align:left;white-space:normal;line-height:1.35}
+}
+@media(max-width:459px){
+  #gallery .tools:has(#colorButton) #lightButton{right:54px}
+}
+@media(max-height:570px) and (orientation:landscape){
+  #gallery .tools{flex-direction:row}
+  #gallery .tools #lightButton{position:static}
+}
+/* Only the labels change contrast. The glass sees the actual room. */
+#gallery:is([data-light=moon],[data-light=dusk]) :is(.signature,.signature h1,.signature small,.tools button,#observe,#pause,#orbitInvitation),
+body:has(#gallery[data-light=moon]) #restore{
+  color:#fff9ea;text-shadow:0 1px 3px #120d2788
+}
+#gallery:is([data-light=moon],[data-light=dusk]) .tools button:hover{background:#ffffff26}
+#gallery:is([data-light=moon],[data-light=dusk]) :is(.tools button,#observe,#pause):focus-visible{outline-color:#fff}
+#gallery:is([data-light=moon],[data-light=dusk]) #observe svg{border-color:#fff9}
+#gallery[data-dim] .under:before,#gallery[data-dim] #instruction:before{background:none}
+#gallery[data-dim] :is(#field button,#instruction,#instruction span,#instruction svg){
+  color:#d3def6;text-shadow:0 1px 4px #03061d,0 0 9px #03061d
+}
+#gallery[data-dim] #field button[aria-pressed=true]{color:#fff5d7}
+#gallery[data-dim] #field button:hover{background:#ffffff17}
+#gallery[data-dim] #field button:focus-visible{outline-color:#fff}
+#gallery[data-light=dusk]:not([data-dim]) :is(#instruction,#instruction span,#field button){text-shadow:0 0 6px #ffdbb5}
+body:has(#gallery[data-dim]) #ending{color:#ffefd9;text-shadow:0 0 6px #03061d}
+body:has(#gallery[data-dim]) #ending :is(button,.trace,small){color:inherit}
+body:has(#gallery[data-dim]) #ending .print::before{background:none}
+@media(prefers-reduced-motion:reduce){
+  #gallery #orbitInvitation[data-active]{display:none}
+  #gallery :is(#field button,#field button::after){transition:none}
+}
+
+/* A landing holds the image. Leave both the fruit and the table live. */
+body[data-ending] #gallery #instruction{opacity:0}
+body[data-ending] #gallery{opacity:0;transition:opacity .68s}
+body[data-ending] #gallery button{pointer-events:none}
+body[data-ending=print]:not(.viewing) canvas{cursor:pointer!important}
+#ending{
+  position:absolute;z-index:5;left:50%;bottom:max(var(--low),5.5vh);
+  display:grid;justify-items:center;gap:clamp(4px,1vh,14px);
+  color:var(--ink);font-family:var(--serif);white-space:nowrap;pointer-events:none;
+  text-shadow:0 0 8px #fffaf3,0 0 14px #fffaf3;
+  transform:translateX(-50%);opacity:0;visibility:hidden;
+  transition:opacity .36s,visibility 0s .36s;
+}
+body[data-ending=print]:not(.viewing,.renew) #ending{
+  opacity:1;visibility:visible;transition:opacity 1.15s,visibility 0s
+}
+#ending .print{position:relative;isolation:isolate;display:flex;align-items:center;gap:11px;padding-right:14px;
+  font-size:clamp(20px,2vw,26px);line-height:1.4;letter-spacing:.21em}
+#ending .print::before{content:"";position:absolute;z-index:-1;inset:-55% -17%;
+  background:radial-gradient(ellipse closest-side,#fffaf3e0 25%,#fffaf3b8 57%,transparent)}
+#ending .print small{font:9px/1.65 Georgia,serif;letter-spacing:.20em;color:#794338}
+#ending .trace,#gallery .signature .trace{display:block;width:60px;height:60px;color:var(--wine)}
+#gallery .signature .trace{margin:-8px}
+#ending .choices{display:flex;align-items:center;gap:8px}
+#ending .choices:before{content:'';order:1;width:1px;height:15px;background:var(--hair)}
+#ending button{position:relative;pointer-events:none;min-height:46px;padding:8px 14px;background:transparent;box-shadow:none;border-radius:2px;
+  color:#604037;font:500 14px/1.65 var(--serif);letter-spacing:.15em;text-shadow:inherit}
+#ending #nextApple{order:0;color:var(--wine)}
+#ending #liftAgain{order:2}
+body[data-ending=print]:not(.viewing,.renew) #ending:not([inert]) button{pointer-events:auto}
+#ending button:after{content:'';position:absolute;bottom:6px;left:13px;right:15px;height:1px;
+  background:currentColor;transform:scaleX(0);transition:transform .35s}
+#ending button:hover:after,#ending button:focus-visible:after{transform:scaleX(1)}
+#ending button:focus-visible{outline:1px solid var(--wine);outline-offset:1px}
+@media(max-width:760px){
+  #gallery .signature .trace{width:47px;height:47px;margin:-7px}
+  #ending{bottom:max(var(--low),9.5vh)}
+  #ending button{padding-inline:10px;font-size:13px;letter-spacing:.09em}
+}
+@media(max-height:690px) and (orientation:portrait){#ending{bottom:var(--low)}}
+@media(max-width:365px),(max-height:570px) and (orientation:landscape){
+  #gallery .signature .trace{display:none}
+}
+@media(max-height:760px) and (orientation:landscape){
+  #ending{bottom:max(9px,env(safe-area-inset-bottom));gap:0}
+  #ending .print{font-size:20px}
+  #ending .trace{width:48px;height:48px}
+}
+@media(max-height:640px) and (orientation:landscape){
+  #ending{bottom:max(7px,env(safe-area-inset-bottom));gap:0}
+  #ending .print{position:fixed;bottom:calc(100dvh - 72px);left:calc(50% - 50vw + 18px);font-size:16px;gap:5px}
+  #ending .print small{font-size:7px}
+  #ending .trace{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:no-preference){
+  body[data-ending=print] #ending .choices{animation:arrive .85s 1.17s ease-out backwards}
+  body[data-ending=print] #ending .print div{animation:arrive .97s .28s ease-out backwards}
+  body[data-ending=print] #ending i{animation:arrive 1.08s ease-out backwards}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-gallery] body #ending,[data-gallery] body[data-ending] #gallery,#ending button:after{transition:none}
+}

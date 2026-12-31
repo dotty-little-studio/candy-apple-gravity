@@ -1,0 +1,69 @@
+/* The two samples in the toolbar reflect the live coating and peel. */
+#gallery .tools #colorButton{display:flex;align-items:center;justify-content:center;width:54px;padding:0;isolation:isolate}
+#colorButton i{display:block;width:19px;height:19px}
+#colorButton i+i{margin-left:-5px;z-index:-1;transform:translateY(2px)}
+#colorButton i:first-child{transform:translateY(-2px)}
+#colorPanel{position:fixed;inset:calc(var(--top) + 52px) var(--edge) auto auto;margin:0;box-sizing:border-box;
+  width:min(326px,calc(100vw - 2 * var(--edge)));padding:7px 10px 7px 16px;max-height:calc(100dvh - var(--top) - 70px);
+  background:#fffbf5f5;color:var(--ink);border:1px solid #fff9;border-radius:8px;box-shadow:0 8px 32px #45201418;
+  font:500 13px/1.4 var(--serif);backdrop-filter:blur(16px);--size:clamp(36px,11vw,44px)}
+#colorPanel>div{display:flex;align-items:center}
+#colorPanel>div::before{content:attr(aria-label);width:calc(100% - 5 * var(--size));padding-right:6px;
+  box-sizing:border-box;text-wrap:balance;overflow-wrap:anywhere}
+#colorPanel>div+div{border-top:1px solid var(--hair)}
+#colorPanel button{width:var(--size);height:44px}
+body>#sugarColors{position:fixed;z-index:4;display:flex;right:var(--edge);top:calc(var(--top) + 52px);align-items:center;transition:opacity .36s}
+body.still>#sugarColors:not(:hover,:focus-within){opacity:.54}
+body:is(.preparing,.viewing,.renew,[data-ending]) :is(#sugarColors,#colorPanel){visibility:hidden;opacity:0;pointer-events:none}
+body>#sugarColors button{width:40px;height:42px}
+:is(#sugarColors,#colorPanel) button{position:relative;display:grid;place-items:center;padding:0;border-radius:50%;background:none;box-shadow:none}
+:is(#sugarColors,#colorPanel) button:focus-visible{outline:1px solid var(--wine);outline-offset:-2px}
+:is(#sugarColors,#colorPanel) button::before{content:"";width:20px;height:20px}
+#sugarColors button::before,#colorButton i:first-child{border-radius:50%;background:
+  radial-gradient(ellipse at 34% 20%,#fff 2%,#fff5 10%,transparent 24%),
+  radial-gradient(circle at 37% 38%,transparent 28%,#44140818 53%,#28090465 81%),var(--swatch);
+  box-shadow:inset 0 0 0 1px #49251122,0 2px 5px #571f1512}
+:is(#sugarColors,#colorPanel) button[aria-pressed=true]::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;border:1px solid #602921aa}
+@media(hover:hover){:is(#sugarColors,#colorPanel) button:hover::before{transform:scale(1.1)}}
+:is([data-candy=ruby],[data-sample=ruby]){--swatch:#e2141a}
+[data-candy=cobalt]{--swatch:#164cd6}
+:is([data-candy=azure],[data-sample=azure]){--swatch:linear-gradient(145deg,#61e9f4,#00a5b5 50%,#0874bd)}
+:is([data-candy=amber],[data-sample=amber]){--swatch:#f69510}
+:is([data-candy=clear],[data-sample=clear]){--swatch:linear-gradient(135deg,#d8d9d0,#fff 56%,#e6e6e0)}
+:is([data-candy=film],[data-sample=film]){--swatch:linear-gradient(135deg,#ffb16b,#fc8ca7 31%,#a078e9 53%,#56e6de 74%,#ffee8c)}
+#sugarOptics,#options #appleColors{display:flex;gap:5px;margin:10px 0}
+#options #appleColors button{min-width:0;min-height:44px;line-height:1.3;text-wrap:balance;white-space:normal;padding:6px 3px;letter-spacing:0}
+#options #appleColors button::before{content:"";display:inline-block;width:.78em;height:.78em;border-radius:50%;margin-right:.45em;background:var(--peel)}
+#colorPanel #appleColors button::before,#colorButton i:last-child{
+  clip-path:path("M10 5 C-3 0 -1 19 6.5 20 Q10 19 13.5 20 C21 19 23 0 10 5 M10 4 Q11 0 16 0 Q15 4 10 4");
+  background:radial-gradient(circle at 32% 36%,#fff8,transparent 37%),linear-gradient(135deg,transparent 50%,#46150846),var(--peel)}
+:is([data-apple=green],[data-sample=green]){--peel:#aabc30}
+:is([data-apple=red],[data-sample=red]){--peel:#d62135}
+:is([data-apple=yellow],[data-sample=yellow]){--peel:#ffce39}
+@media(max-width:760px){
+  body>#sugarColors{top:calc(var(--top) + 50px)}
+  body>#sugarColors button{width:clamp(32px,10vw,40px)}
+  #gallery #pause{left:var(--edge);right:auto}
+  #gallery #observe,#gallery #pause{max-width:calc(47vw - 42px);white-space:normal;text-wrap:balance;text-align:left;line-height:1.35;gap:5px;padding-right:0}
+  #gallery #observe svg{flex:none}
+}
+@media(max-width:459px){
+  #gallery #colorButton{position:absolute;right:0;top:49px}
+  #colorPanel{top:calc(var(--top) + 96px)}
+}
+@media(max-height:700px) and (orientation:portrait){
+  #colorPanel{padding-block:4px}
+  #colorPanel button{height:38px}
+}
+@media(max-height:570px) and (orientation:landscape){
+  body>#sugarColors{top:auto;bottom:var(--low);flex-direction:column}
+  body>#sugarColors button{height:clamp(26px,calc((100dvh - 130px)/5),42px);width:44px}
+  #gallery .tools{flex-direction:row}
+  #colorPanel:popover-open{display:flex;width:auto;padding:6px}
+  #colorPanel>div{flex-direction:column}
+  #colorPanel>div::before{content:none}
+  #colorPanel>div+div{border-top:none;border-left:1px solid var(--hair)}
+  #colorPanel button{height:clamp(32px,calc((100dvh - 105px)/5),44px)}
+  body>#sugarColors button::before{width:17px;height:17px}
+  body>#sugarColors button::after{width:23px;height:23px}
+}

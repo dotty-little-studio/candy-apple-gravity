@@ -1,0 +1,34 @@
+<style>
+#studio-source{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:3px;z-index:31;font:12px/21px system-ui,sans-serif;letter-spacing:.04em;color:#fff;mix-blend-mode:difference;text-decoration:none;padding:0 6px}
+#studio-source:hover,#studio-source:focus-visible{text-decoration:underline}
+#studio-film{background:#100f15;position:fixed;inset:0;z-index:30;display:grid;place-content:center;text-align:center;color:#fff;font:14px/1.5 system-ui,sans-serif;visibility:visible!important}
+#studio-film video{width:min(100vw,84dvh);height:auto}
+#studio-film p{margin:8px auto;max-width:90vw}
+body:has(#studio-film) #studio-source{visibility:visible!important}
+</style>
+<a id="studio-source" href="https://github.com/dotty-little-studio/candy-apple-gravity" target="_blank" rel="noopener">Source ↗</a>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search)
+  const link = document.getElementById('studio-source')
+  if (q.has('size') || q.has('t') || q.has('set')) link.remove()
+  const running = () => window.__art?.ready && window.__art.frame > 0
+  function film() {
+    if (document.getElementById('studio-film')) return
+    window.__art?.pause()
+    const box = document.createElement('div')
+    box.id = 'studio-film'
+    box.innerHTML = '<video src="./media/demo.mp4" playsinline muted autoplay controls loop></video><p></p>'
+    box.lastElementChild.textContent = (q.get('lang') || navigator.language).startsWith('ja')
+      ? 'ライブ描画が利用できないため、録画を再生しています。'
+      : 'Live rendering unavailable. Playing the recording.'
+    document.body.append(box)
+  }
+  const check = () => { if (!running()) film() }
+  addEventListener('art-lost',film)
+  addEventListener('error',check)
+  addEventListener('unhandledrejection',check)
+  document.addEventListener('webglcontextlost',film,true)
+  addEventListener('load',() => setTimeout(check,10000))
+})()
+</script>

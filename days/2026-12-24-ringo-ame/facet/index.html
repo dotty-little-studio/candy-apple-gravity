@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja" data-gallery><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>林檎飴の引力　／　Candy Apple Gravity</title>
+<style>
+html[data-gallery] body.preparing{background:#f9f4ec}
+html[data-gallery] body.preparing>*:not(#entry){visibility:hidden}
+html:not([data-gallery]) #entry{display:none}
+</style><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/shared/base.css">
+<style>
+body{font:13px/1.5 system-ui,"Yu Gothic",sans-serif;color:#452621;background:#f4ebe1;user-select:none;-webkit-user-select:none}
+body.preparing :is(.pill,#settings,#lenses,footer){visibility:hidden}
+body.preparing canvas{pointer-events:none}
+canvas{cursor:crosshair;touch-action:none}
+header,footer,#hint{position:fixed;z-index:2}
+header{inset:clamp(16px,4vh,48px) 4vw auto;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+h1{font:500 23px/1.4 "Yu Mincho",serif;letter-spacing:.25em;margin:0}
+small{font:10px/2 Georgia,serif;letter-spacing:.18em;color:#835c4b}
+button{color:inherit;font:inherit;cursor:pointer;background:transparent;border:0;white-space:nowrap;pointer-events:auto;padding:9px 14px;border-radius:24px}
+button:hover,button:focus-visible{background:#fff8}
+button[aria-pressed=true]{background:#861c18;color:#fff6e8}
+.pill,nav{display:flex;align-items:center;padding:4px;background:#fffcf4dc;border-radius:28px;box-shadow:0 2px 22px #5212070d;backdrop-filter:blur(14px)}
+footer{bottom:max(3vh,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:11px}
+#hint{bottom:calc(max(3vh,env(safe-area-inset-bottom)) + 58px);max-width:96%;text-align:center;font-size:12px;letter-spacing:.07em;pointer-events:none;text-shadow:0 0 5px white}
+#tempo{position:fixed;z-index:2;top:calc(4vh + 54px);left:4vw;pointer-events:none;color:#901f17;background:#fffbf4e3;letter-spacing:.07em;font:13px/1.25 Georgia,serif;padding:6px 11px;border-radius:18px;box-shadow:0 2px 12px #48191209}
+body.clean #tempo{display:none}
+[hidden],body.clean :is(header,footer,#hint){display:none!important}
+#restore{position:fixed;right:4vw;top:max(14px,4vh);z-index:3;background:#fffcf499;font-size:12px;color:#632a20}
+body.viewing :is(header,footer,#settings,#lenses,#tempo,#hint){display:none!important}
+body.viewing canvas{cursor:default}
+body:not(.viewing) #restore,body.clean #restore{display:none}
+input{width:min(18vw,238px);accent-color:#9e271b;cursor:pointer}
+@media(max-width:600px){h1{font-size:18px}small{font-size:8px}button{padding:9px 10px;font-size:12px}#hint{letter-spacing:0;font-size:11px}header{inset:14px 14px auto}}
+#settings{position:fixed;top:calc(4vh + 53px);right:4vw;z-index:3;text-align:right}
+summary{cursor:pointer;list-style:none;background:#fffcf4de;padding:7px 13px;border-radius:20px;font-size:12px;display:inline-block}
+#settings section{padding:15px;background:#fffcf4f5;border-radius:16px;margin-top:5px;width:211px;text-align:left;box-shadow:0 6px 25px #52120713;max-height:calc(96dvh - 130px);overflow-y:auto}
+#settings label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#settings input[type=checkbox]{width:16px;height:16px}
+#settings input[type=range]{width:100%;margin:10px 0}
+#settings select{font:inherit;border:1px solid #af9885;background:white;border-radius:5px;padding:3px}
+#settings p{font-size:11px;color:#734c42;margin:6px 0 12px}
+#settings button{background:#f2e8de;padding:6px 12px}
+body.clean #settings,body.clean #spot,body.viewing #spot{display:none}
+#spot{position:fixed;pointer-events:none;z-index:1;transform:translate(-50%,-50%);width:23px;height:23px;border:1.5px solid #fff;border-radius:50%;box-shadow:0 0 1px 1px #7208089c,inset 0 0 4px #7e1818a6}
+#look{box-shadow:0 1px 10px #4a17061f}
+#lenses #look{font-weight:500;background:#fffaf2f5}
+@media(max-width:600px){#settings{top:62px;right:14px}}
+#lenses{position:fixed;right:4vw;top:calc(4vh + 93px);z-index:2;display:flex;gap:5px;flex-wrap:wrap;max-width:93vw;justify-content:flex-end}
+#lenses button{font-size:12px;background:#fffcf4ec;color:#632a20}
+#studies{align-self:center;font-size:11px;letter-spacing:.06em;padding-right:4px;color:#765048}
+#lenses:has(#duet[hidden]) :is(#studies,.presets){display:none}
+#lenses .presets{display:contents}
+/* Keep the skewer clear of the presets on square canvases. */
+@media(max-width:1540px){
+  #lenses:has(#duet:not([hidden])){width:min(340px,43vw)}
+  #lenses .presets button{padding-inline:9px}
+  #lenses:has(#duet:not([hidden])) .presets{display:flex;flex-basis:100%;justify-content:flex-end;gap:5px}
+  #lenses .presets #sunDemo{margin-right:0}
+}
+#lenses #orbitDemo,#lenses #retryFinger{color:#fff8ef;background:#8a231e}
+#lenses #fingerDemo{border:1px solid #8a231e65}
+@media(min-width:701px) and (max-width:1540px){#lenses .presets button{padding-inline:7px}}
+@media(min-width:601px) and (max-width:1150px){
+  #lenses:has(#retryFinger:not([hidden])),#lenses:has(#review:not([hidden])){max-width:34vw}
+}
+#lenses #floatDemo{border:1px solid #8a231e54}
+@media(max-width:700px){
+  #lenses .presets button{font-size:11px;padding-inline:5px}
+  #lenses:has(#duet:not([hidden])){width:min(274px,calc(100vw - 28px))}
+}
+@media(max-width:600px){
+  #lenses:has(#duet:not([hidden])){max-width:calc(100vw - 28px)}
+  #lenses:has(:is(#retryFinger,#review):not([hidden])) button{font-size:11px;padding-inline:8px}
+}
+@media(max-width:600px) and (min-height:720px){
+  #lenses:has(:is(#retryFinger,#review):not([hidden])){max-width:157px}
+}
+#lenses #sunDemo{border:1px solid #8a231e54;margin-right:5px}
+#lenses #relayDemo:hover{background:#751a15}
+#lenses #peel{color:#fff7f0;background:#8a231e}
+#lenses button[aria-pressed=true]{background:#861c18;color:#fff6e8}
+@media(max-width:600px){#lenses{top:103px;right:14px}}
+body:has(#transport:not([hidden])) #hint{border-radius:16px;background:#fffaf1dc;padding:4px 11px}
+body:has(#lenses [aria-pressed="true"]) #hint{background:#fffcf4e8;padding:4px 12px;border-radius:20px}
+body.carrying #lenses,body.clean #lenses,#settings[open]+#lenses{display:none}
+body:has(#transport:not([hidden])) #hint{bottom:calc(max(3vh,env(safe-area-inset-bottom)) + 111px)}
+@media(min-width:745px){
+  body:has(#retryFinger:not([hidden]),#review:not([hidden])) footer{display:flex;align-items:center}
+  body:has(#retryFinger:not([hidden]),#review:not([hidden])) #hint{bottom:calc(max(3vh,env(safe-area-inset-bottom)) + 53px)}
+}
+@media(max-height:580px){#forces:not([hidden]):has(+ #transport:not([hidden])){display:none}}
+#field{position:fixed;z-index:3;top:calc(4vh + 54px);left:4vw;gap:1px}
+#field button{font-size:12px;padding:7px 13px;min-height:33px}
+#field button[aria-pressed=true]{background:#861c18}
+#field .unit{font:italic 12px Georgia,serif;margin-left:6px;opacity:.84}
+#wood{position:fixed;z-index:2;top:calc(4vh + 101px);left:4vw;display:flex;gap:4px;flex-wrap:wrap;max-width:26vw}
+#wood button{background:#fffcf4e8;color:#632a20;padding:7px 12px;font-size:12px;box-shadow:0 2px 18px #5212070b}
+#wood button[aria-pressed=true]{background:#861c18;color:#fff6e8}
+body:is(.preparing,.viewing,.clean,.carrying) #wood,body:has(#settings[open]) #wood{display:none}
+body:has(#wood:not([hidden])) #tempo{top:calc(4vh + 146px)}
+@media(max-width:770px){
+  #wood{left:14px;top:106px;max-width:96px}
+  #wood button{font-size:11px;padding:7px 10px}
+  body:has(#wood:not([hidden])) #tempo{top:146px}
+}
+#field button:focus-visible{outline:2px solid #773636;outline-offset:2px}
+#tempo{top:calc(4vh + 103px)}
+#fieldStrength{width:100%;margin:8px 0 1px}
+#fieldValue{font:italic 16px Georgia,serif;color:#861c18}
+#settings #moon{padding:4px 12px;background:#f0e5db;font-size:11px}
+#field[hidden],body.viewing #field,body.clean #field{display:none}
+@media(max-width:600px){
+  #field{left:14px;top:59px}
+  #field button{font-size:11px;padding:6px 8px}
+  #field .unit{font-size:11px;margin-left:4px}
+  #tempo{left:14px;top:106px}
+  #lenses{max-width:calc(100vw - 86px)}
+  #studies{display:none}
+}
+@media(max-width:390px){#field .unit{display:none}}
+@media(max-width:355px){#field button{padding-inline:6px}#settings summary{font-size:11px;padding-inline:8px}}
+@media(max-height:540px) and (orientation:landscape){
+  #field{top:75px}#tempo{top:122px}
+}
+</style><link rel="stylesheet" href="./gallery.css"></head>
+<body class="preparing">
+<div id="entry" role="status">
+  <div class="arrival" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wordmark"><h1 lang="ja">林檎飴<span>の</span>引力</h1><small lang="en">CANDY APPLE GRAVITY</small></div>
+  <p></p><button hidden id="reload">開き直す</button>
+</div>
+<header><div class="pill"><button id="follow" title="リンゴと弾いた破片を追い、衝突した相手に視線を移します" aria-pressed="true">追従</button><button id="fixed" aria-pressed="false">固定</button><button id="view" title="操作パネルを隠す（H）">鑑賞</button></div></header>
+<nav id="field" aria-label="重力の切り替え">
+<button id="earth" aria-pressed="false" title="床に落ちる">重力<span class="unit">1 G</span></button>
+<button id="float" aria-pressed="true" title="そのまま漂う">無重力<span class="unit">0 G</span></button>
+<button id="attract" aria-pressed="false" title="近くの飴は公転し、遠くへ抜けた飴は漂い続けます">りんご重力</button>
+</nav>
+<div id="wood"><button id="wiggle" aria-pressed="false" title="串をつかんで左右にゆすり、先端の方へ引きます">串を抜く</button>
+<button id="tipDrop" title="串の先端から床に当たる様子を¼倍で再生">串先で着地</button></div>
+<button id="restore" title="操作パネルを表示（H）">操作に戻る</button>
+<details id="settings"><summary id="badge">飴の調整</summary>
+<section>
+<label for="fieldStrength">重力の強さ <output id="fieldValue">1.00 G</output></label>
+<input type="range" id="fieldStrength" min="0" max="1" value="1" step="0.01">
+<button id="moon">月面の目安　0.16 G</button>
+<p>無重力では、離したものがそのまま漂います。りんご重力では、周りをなぞると帯になり、破片を上下に弾くとほどけます。G キーで3つの状態を切り替えます。</p>
+<label>ヒット時の自動スロー<input id="autoSlow" type="checkbox" checked></label>
+<p>強く割ると、ひびが走るときと大きな片が離れるときに減速します。長押しでスローを続けられます。</p>
+<label>胴の基準厚<select id="film"><option value="0.75">0.75 mm</option><option value="1" selected>1.00 mm</option><option value="1.3">1.30 mm</option><option value="2.15">2.15 mm</option></select></label>
+<p>同じ向きに弾いても、場所ごとの厚みで割れ方が変わります。基準厚を変えると初めに戻ります。</p>
+<p>筆圧に対応したペンでは、選んだ強さを上限に、押す力で割れ方を変えられます。</p>
+<label for="dye">赤の濃さ <output id="tint"></output></label>
+<input type="range" min="0.15" max="3" step="0.05" id="dye">
+<label style="margin:0 0 13px">破片越しの像を屈折させる<input id="bend" type="checkbox" checked></label>
+<label style="margin:0 0 13px">破片が落とす赤い影と光<input id="caustic" type="checkbox" checked></label>
+<label style="margin:0 0 13px">赤い影の中の集光<input id="concentrate" type="checkbox" checked></label>
+<button id="defaults">標準に戻す</button>
+</section></details>
+<div id="lenses">
+<button id="orbitDemo" title="0 G で飴を順に剥がします。リンゴの周りを円くなぞってみてください">公転を試す</button>
+<div class="presets"><button id="relayDemo" title="左の一片を弾き、上の一片を通った日差しが果皮を横切る例を再生">光を渡す</button><button id="fingerDemo" title="無重力で二片が離れたところから触れます">破片を弾く</button><button id="floatDemo" title="右下へ弾いた飴が手前を横切る例を再生">漂いを見る</button>
+<button id="sunDemo" title="串を放して上に弾いた例を再生">赤い光を見る</button></div>
+<span id="studies">旧版の強打</span>
+<button id="duet" title="前の割れ方で空中の衝突を見る">空中</button><button id="tableDemo" title="前の割れ方で卓上の衝突を見る">卓上</button><button id="grainDemo" title="前の割れ方で粉を拡大する">粉と小片</button>
+<button hidden id="review" title="触れた直前から衝突後の光まで、4分の1の速さで見ます">衝突を再演</button>
+<button hidden id="retryFinger" title="二片が離れたところへ戻る">弾き直す</button>
+<button hidden id="look" title="串を回し、残った飴を手前に向ける">残りを探す</button>
+<button hidden id="peel">縁から剥がす</button>
+<button hidden id="pair" aria-pressed="false">空中を追う</button>
+<button hidden id="grains" aria-pressed="false">粉を拡大</button>
+<button hidden id="tablePair" aria-pressed="false">卓上を拡大</button>
+<button hidden id="chase" title="直前に剥がれた一番大きな破片を見る" aria-pressed="false">破片を拡大</button><button hidden id="macro">割れ目を拡大</button>
+</div>
+<span id="spot" hidden aria-hidden="true"></span>
+<div id="hint" aria-live="polite">光と飴を準備しています</div>
+<output id="tempo" hidden aria-hidden="true"></output>
+<footer>
+<nav id="forces" hidden><button data-level="0" title="ひびを入れる">そっと</button><button data-level="1" title="縁を浮かせる" aria-pressed="false">軽く</button><button data-level="2" title="強く叩く。厚い飴はひびをもう一度叩くと剥がれます" aria-pressed="true">強く</button></nav>
+<nav id="transport" hidden>
+<button id="play">停止</button><input aria-label="再生位置" id="time" type="range" min="0" max="2.5" value="0" step=".001">
+<button id="slow" aria-pressed="false">¼ 倍</button><button id="again">直前を再演</button><button id="reset">最初から</button>
+</nav></footer>
+<script type="module" src="./main.js"></script></body></html>

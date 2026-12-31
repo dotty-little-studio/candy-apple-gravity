@@ -14,6 +14,8 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "vite preview",
-    "test": "node verify.mjs"
+    "test": "node tests/package.mjs && node verify.mjs",
+    "test:gravity": "node tests/gravity.mjs",
+    "test:live": "node tests/gravity.mjs --live"
   }
 }

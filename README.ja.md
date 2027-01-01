@@ -66,8 +66,14 @@ Chromeをインストールした環境で、ビルド後に一つずつ実行�
 
 [作品本体](days/2026-12-24-ringo-ame/facet/main.js)から[果実](days/2026-12-24-ringo-ame/fruit/shape.js)、[飴の造形](days/2026-12-24-ringo-ame/coated/pool.js)、[距離場](days/2026-12-24-ringo-ame/layers/field.js)、[共通の描画処理](shared/runtime.js)を読み込みます。このフォルダ構成のまま使ってください。[ビルド処理](build.mjs)が[ソースへのリンクと録画プレイヤー](studio.html)を加え、`dist/` に出力します。作品を変更した後は `node build.mjs --stage` でルートの `index.html` も更新できます。
 
-## 制作方法
+## 制作記録
 
-[Dotty](https://x.com/dotty_yoso_neko)が題材を選び、実物と見比べて底の形や割れ方を見直し、リンゴ自身に引力を持たせる方針を決めました。実装・検証・収録にはOpenAI Codexを使いました。[制作記録](process/README.ja.md)で初期の試作と変更点を紹介しています。
+[![12月24日と28日の絵コンテ。最後の一片を追うと、赤い光だった結末が、実を巡る飴の帯に変わる](media/studies/two-endings.jpg)](process/README.ja.md)
+
+左の絵コンテでは、破片が画面から出る直前に赤い光が果皮を横切ります。4日後に描いた右の案では、その破片がリンゴの裏から戻ってきます。
+
+[Dotty](https://x.com/dotty_yoso_neko)が題材を選び、実物と見比べて形や割れ方を見直し、リンゴ自身の引力で飴を公転させる方針を決めました。初期コンセプト画はSolが画像生成ツールで制作し、実装・検証・収録にはOpenAI Codexを使いました。
+
+**[初稿から完成までの16コマ](process/README.ja.md)** · [DottyとAIの対話7編](process/conversations.ja.md) · [同じ79片で二つの公転を比べる](media/studies/orbit-study.mp4)
 
 [自作コードのMITライセンス](LICENSE) · [第三者のライセンス・効果音・画像](licenses/README.md) · [実物の観察に使った資料](process/sources.md)

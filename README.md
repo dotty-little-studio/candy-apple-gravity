@@ -68,6 +68,12 @@ The fixed sequence uses a 60 Hz clock. The live check exercises input and landin
 
 ## Making of
 
-[Dotty](https://x.com/dotty_yoso_neko) chose the subject, reviewed the base and fracture behaviour against real candy, and proposed giving the apple gravity. OpenAI Codex helped implement, test and capture the piece. [The studio notebook](process/README.md) shows the early shape studies and the changes that followed.
+[![Storyboards from 24 and 28 December. A glint on the apple becomes a belt of orbiting candy](media/studies/two-endings.jpg)](process/README.md)
+
+In the board on the left, a red glint crosses the peel as a piece leaves the frame. Four days later, on the right, that piece comes back around the apple.
+
+[Dotty](https://x.com/dotty_yoso_neko) chose the subject, checked the shape and fracture against real candy and made the apple’s own pull the centre of the work. Sol created the first concept paintings with an image generation tool. OpenAI Codex helped implement, test and record the piece.
+
+**[Sixteen frames from first idea to finished work](process/README.md)** · [Seven conversations with Dotty](process/conversations.md) · [Two orbits with the same 79 pieces](media/studies/orbit-study.mp4)
 
 [MIT for the original code](LICENSE) · [Third-party licences, sounds and image credits](licenses/README.md) · [Observation sources](process/sources.md)

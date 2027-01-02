@@ -1,4 +1,4 @@
-# Dotty Daily 03 / Candy Apple Gravity
+# Candy Apple Gravity
 
 English · [日本語](README.ja.md)
 

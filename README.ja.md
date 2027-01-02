@@ -1,4 +1,4 @@
-# Dotty Daily 03 / 林檎飴の引力
+# 林檎飴の引力
 
 [English](README.md) · 日本語
 
